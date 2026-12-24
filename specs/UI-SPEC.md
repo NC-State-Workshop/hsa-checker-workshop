@@ -10,3 +10,4 @@
 8. Accessible: a label on every field, visible focus, usable at 200% zoom.
 9. Sends nothing anywhere but the local API; saves nothing.
 10. Non-goals: no routing, no login.
+11. Show a count of the eligible items from the receipt.
