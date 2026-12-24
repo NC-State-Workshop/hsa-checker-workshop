@@ -14,6 +14,7 @@ test("classifies eligible expenses", () => {
     "Contact lens solution",
     "Sunscreen SPF 30",
     "Advil",
+    "Prescription sunglasses",
   ]) {
     assert.equal(classifyExpense(item).status, "ELIGIBLE");
   }
@@ -25,6 +26,7 @@ test("classifies ineligible expenses", () => {
     "Teeth whitening",
     "Standard gym membership",
     "General vitamins",
+    "Non-prescription sunglasses",
   ]) {
     assert.equal(classifyExpense(item).status, "INELIGIBLE");
   }

@@ -24,6 +24,7 @@ function classifyExpense(item, notes = "") {
     "teeth whitening",
     "standard gym membership",
     "general vitamins",
+    "non-prescription sunglasses",
   ];
   if (ineligible.some((term) => text.includes(term))) {
     return {
@@ -52,6 +53,7 @@ function classifyExpense(item, notes = "") {
     "contact lens solution",
     "advil",
     "ibuprofen",
+    "prescription sunglasses",
   ];
   if (eligible.some((term) => text.includes(term))) {
     return {
