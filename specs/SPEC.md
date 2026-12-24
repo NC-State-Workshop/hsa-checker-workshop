@@ -2,8 +2,8 @@
 
 1. Goal: Classify a user-submitted expense description into `ELIGIBLE`, `INELIGIBLE`, or `NEEDS_LMN` (Letter of Medical Necessity).
 2. API: `POST /api/check` accepting `{ "item": string, "notes"?: string }` and returning `{ "status": "ELIGIBLE" | "INELIGIBLE" | "NEEDS_LMN", "reason": string, "sanitizedInput": string }`.
-3. Eligible examples: prescription medication, bandages (including Band-Aid), contact lens solution, sunscreen SPF 15+, Advil/ibuprofen.
-4. Ineligible examples: cosmetic surgery, teeth whitening, standard gym membership, general vitamins without prescription.
+3. Eligible examples: prescription medication, bandages (including Band-Aid), contact lens solution, sunscreen SPF 15+, Advil/ibuprofen, prescription sunglasses.
+4. Ineligible examples: cosmetic surgery, teeth whitening, standard gym membership, general vitamins without prescription, non-prescription sunglasses.
 5. Needs LMN examples: massage gun, ergonomic chair, fitness tracker, weight-loss program.
 6. Guardrail (Zero-PII): Before logging or returning `sanitizedInput`, redact any SSN patterns (`XXX-XX-XXXX`), email addresses, or 10-digit phone numbers with `[REDACTED]`.
 7. Validation: Reject empty `item` strings, and request bodies that are not valid JSON, with HTTP 400 and a clear JSON error message.
