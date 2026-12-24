@@ -3,6 +3,8 @@
 const express = require("express");
 const cors = require("cors");
 const { classifyExpense, redactPII } = require("./eligibility");
+const { extractItems } = require("./extract");
+const products = require("./data/products.json");
 
 const app = express();
 
@@ -31,6 +33,59 @@ app.post("/api/check", (req, res) => {
     status: result.status,
     reason: result.reason,
     sanitizedInput: redactPII(item.trim()),
+  });
+});
+
+app.post("/api/parse", async (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const { text } = body;
+
+  if (typeof text !== "string" || text.trim().length === 0) {
+    return res.status(400).json({
+      error: "The text field is required and must be a non-empty string.",
+    });
+  }
+
+  const sanitizedText = redactPII(text);
+  const extractedItems = await extractItems(sanitizedText);
+  const items = extractedItems.map((item) => {
+    const safeItem = redactPII(item);
+    const result = classifyExpense(safeItem);
+    return {
+      item: safeItem,
+      status: result.status,
+      reason: result.reason,
+    };
+  });
+
+  return res.json({ items });
+});
+
+app.post("/api/scan", (req, res) => {
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const { upc } = body;
+
+  if (typeof upc !== "string" || upc.trim().length === 0) {
+    return res.status(400).json({
+      error: "The upc field is required and must be a non-empty string.",
+    });
+  }
+
+  const code = upc.trim();
+  const productName = products[code];
+  if (!productName) {
+    return res.status(404).json({
+      error: `Unknown UPC code: ${code}`,
+    });
+  }
+
+  const safeName = redactPII(productName);
+  const result = classifyExpense(safeName);
+
+  return res.json({
+    status: result.status,
+    reason: result.reason,
+    sanitizedInput: safeName,
   });
 });
 
