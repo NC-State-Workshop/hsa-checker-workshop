@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
@@ -80,6 +80,9 @@ interface ParseResponse {
           <p class="error" role="alert">{{ receiptError() }}</p>
         }
         @if (receiptItems().length) {
+          <p class="eligible-total">
+            <strong>Eligible items:</strong> {{ eligibleReceiptItemsCount() }}
+          </p>
           <ul class="receipt-results">
             @for (receiptItem of receiptItems(); track $index) {
               <li>
@@ -224,6 +227,11 @@ interface ParseResponse {
       border-top: 1px solid #e5e7eb;
       padding: 0.75rem 0;
     }
+
+    .eligible-total {
+      color: #16803a;
+      font-size: 1.125rem;
+    }
   `,
 })
 export class HsaCheckerComponent {
@@ -246,6 +254,10 @@ export class HsaCheckerComponent {
   barcodeResult = signal<CheckResponse | null>(null);
 
   constructor(private readonly http: HttpClient) {}
+
+  eligibleReceiptItemsCount = computed(
+    () => this.receiptItems().filter((item) => item.status === 'ELIGIBLE').length,
+  );
 
   checkItem(): void {
     this.itemLoading.set(true);
